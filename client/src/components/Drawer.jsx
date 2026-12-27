@@ -66,7 +66,7 @@ export default function Drawer({ isOpen, onClose }) {
                                 goTo("/login");
                             }}
                             aria-label="Logout"
-                            className="flex items-center gap-2 text-sm text-red-500 font-medium hover:underline"
+                            className="flex items-center gap-2 text-sm text-red-600 font-medium hover:underline"
                         >
                             <LogOut className="w-4 h-4" />
                             Logout

@@ -44,8 +44,8 @@ export default function Login() {
                     </p>
                     <h1 className="mt-4 text-3xl font-extrabold text-navy leading-tight">
                         Discover more <br />
-                        than <span className="text-accent">5000+</span> <br />
-                        <span className="text-accent border-b-4 border-accent pb-1 inline-block">
+                        than <span className="text-accentDark">5000+</span> <br />
+                        <span className="text-accentDark border-b-4 border-accent pb-1 inline-block">
               Skills
             </span>
                     </h1>
@@ -66,7 +66,7 @@ export default function Login() {
                                 placeholder="username or email"
                                 value={form.identifier}
                                 onChange={(e) => setForm({ ...form, identifier: e.target.value })}
-                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-400"
+                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-500"
                             />
                         </div>
 
@@ -79,7 +79,7 @@ export default function Login() {
                                 placeholder="password"
                                 value={form.password}
                                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-400"
+                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-500"
                             />
                         </div>
 

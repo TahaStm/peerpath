@@ -52,7 +52,7 @@ export default function AddMySkill() {
                     </button>
                     <div>
                         <p className="text-sm font-bold text-navy">Add to My Skills</p>
-                        <p className="text-xs text-gray-400">Add your details 2 of 2</p>
+                        <p className="text-xs text-gray-500">Add your details 2 of 2</p>
                     </div>
                 </div>
 

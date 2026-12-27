@@ -60,7 +60,7 @@ export default function FindMentor() {
 
                     <form onSubmit={handleSearch} className="mt-5 flex flex-col md:flex-row gap-3">
                         <div className="flex-1 flex items-center gap-2 bg-bgLight border border-gray-200 rounded-xl px-3.5 py-2.5">
-                            <Search className="w-4 h-4 text-gray-400 shrink-0" />
+                            <Search className="w-4 h-4 text-gray-500 shrink-0" />
                             <input
                                 type="text"
                                 aria-label="Search mentors or skills"
@@ -120,7 +120,7 @@ export default function FindMentor() {
                     <div className="bg-white rounded-2xl p-10 text-center border border-dashed border-gray-200">
                         <SlidersHorizontal className="w-8 h-8 text-gray-300 mx-auto mb-2" />
                         <p className="text-sm font-bold text-navy">No mentors found</p>
-                        <p className="text-xs text-gray-400 mt-1">
+                        <p className="text-xs text-gray-500 mt-1">
                             Try clearing your filters or searching another course name.
                         </p>
                     </div>
@@ -146,11 +146,11 @@ export default function FindMentor() {
                                             <h2 className="text-sm font-bold text-navy truncate">
                                                 {mentor.fullName || mentor.username}
                                             </h2>
-                                            <p className="text-xs text-gray-400 truncate">
+                                            <p className="text-xs text-gray-500 truncate">
                                                 {mentor.majorRole || "University Student"}
                                             </p>
                                         </div>
-                                        <div className="flex items-center gap-1 bg-amber-50 text-amber-600 px-2 py-1 rounded-full text-xs font-bold">
+                                        <div className="flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-1 rounded-full text-xs font-bold">
                                             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                                             {mentor.ratingAvg ? mentor.ratingAvg.toFixed(1) : "New"}
                                         </div>
@@ -176,7 +176,7 @@ export default function FindMentor() {
                                 </div>
 
                                 <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between">
-                                    <span className="text-[11px] text-gray-400">1 Time Credit / session</span>
+                                    <span className="text-[11px] text-gray-500">1 Time Credit / session</span>
                                     <span className="inline-flex items-center gap-1 text-xs font-bold text-primary">
                     View Profile <ArrowRight className="w-3.5 h-3.5" />
                   </span>

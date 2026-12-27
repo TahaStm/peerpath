@@ -51,6 +51,14 @@ export default function BookingSuccess() {
                         >
                             My Schedule
                         </button>
+                        {booking.mentor && (
+                            <button
+                                onClick={() => navigate(`/chat/${booking.mentor._id}`)}
+                                className="mt-2 w-full py-3 text-primary font-semibold text-sm hover:underline print:hidden"
+                            >
+                                Message your mentor
+                            </button>
+                        )}
                     </>
                 )}
             </main>

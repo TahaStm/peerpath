@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
     Users,
-    CheckCircle2,
     Clock,
     GraduationCap,
     Trash2,
@@ -79,8 +78,8 @@ export default function AdminDashboard() {
     const statCards = stats
         ? [
             { label: "Total Students", value: stats.totalUsers, icon: Users, color: "text-primary bg-indigo-50" },
-            { label: "Pending Approval", value: stats.pendingApproval, icon: Clock, color: "text-amber-600 bg-amber-50" },
-            { label: "Completed Classes", value: stats.completedClasses ?? 0, icon: BookCheck, color: "text-emerald-600 bg-emerald-50" },
+            { label: "Pending Approval", value: stats.pendingApproval, icon: Clock, color: "text-amber-700 bg-amber-50" },
+            { label: "Completed Classes", value: stats.completedClasses ?? 0, icon: BookCheck, color: "text-emerald-700 bg-emerald-50" },
             { label: "Moved Credits", value: stats.movedCredits ?? 0, icon: Coins, color: "text-accent bg-sky-50" },
             { label: "Active Mentors", value: stats.totalMentors, icon: GraduationCap, color: "text-violet-600 bg-violet-50" },
             { label: "Danger Chats", value: stats.dangerChatsCount ?? 0, icon: AlertTriangle, color: "text-red-600 bg-red-50" },
@@ -147,7 +146,7 @@ export default function AdminDashboard() {
                                         <Icon className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-gray-400 font-medium">{card.label}</p>
+                                        <p className="text-xs text-gray-500 font-medium">{card.label}</p>
                                         <p className="text-xl font-extrabold text-navy">{card.value}</p>
                                     </div>
                                 </div>
@@ -166,16 +165,16 @@ export default function AdminDashboard() {
                                     ? "Pending Approval Queue"
                                     : "Registered Students"}
                         </h2>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-gray-500">
               {tab === "danger" ? `${dangerChats.length} flagged` : `${users.length} users`}
             </span>
                     </div>
 
                     {loading ? (
-                        <div className="p-8 text-center text-xs text-gray-400">Loading...</div>
+                        <div className="p-8 text-center text-xs text-gray-500">Loading...</div>
                     ) : tab === "danger" ? (
                         dangerChats.length === 0 ? (
-                            <div className="p-10 text-center text-xs text-gray-400">
+                            <div className="p-10 text-center text-xs text-gray-500">
                                 No flagged messages detected. Platform is safe!
                             </div>
                         ) : (
@@ -205,7 +204,7 @@ export default function AdminDashboard() {
                             {msg.flagReason || "Policy violation"}
                           </span>
                                             </td>
-                                            <td className="px-5 py-3.5 text-gray-400">
+                                            <td className="px-5 py-3.5 text-gray-500">
                                                 {new Date(msg.createdAt).toLocaleString()}
                                             </td>
                                         </tr>
@@ -215,7 +214,7 @@ export default function AdminDashboard() {
                             </div>
                         )
                     ) : users.length === 0 ? (
-                        <div className="p-10 text-center text-xs text-gray-400">
+                        <div className="p-10 text-center text-xs text-gray-500">
                             {tab === "pending" ? "No pending users to approve." : "No students found."}
                         </div>
                     ) : (
@@ -235,21 +234,21 @@ export default function AdminDashboard() {
                                     <tr key={u._id} className="hover:bg-gray-50/70">
                                         <td className="px-5 py-3.5">
                                             <p className="font-bold text-navy">{u.fullName || u.username}</p>
-                                            <p className="text-[11px] text-gray-400">{u.majorRole || "—"}</p>
+                                            <p className="text-[11px] text-gray-500">{u.majorRole || "—"}</p>
                                         </td>
                                         <td className="px-5 py-3.5 text-gray-600">{u.email}</td>
                                         <td className="px-5 py-3.5">
                                             <div className="flex flex-wrap gap-1">
                           <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                  u.isVerified ? "bg-emerald-50 text-emerald-600" : "bg-gray-100 text-gray-500"
+                                  u.isVerified ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-500"
                               }`}
                           >
                             {u.isVerified ? "Verified" : "Unverified"}
                           </span>
                                                 <span
                                                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                                        u.isAdminApproved ? "bg-indigo-50 text-primary" : "bg-amber-50 text-amber-600"
+                                                        u.isAdminApproved ? "bg-indigo-50 text-primary" : "bg-amber-50 text-amber-700"
                                                     }`}
                                                 >
                             {u.isAdminApproved ? "Approved" : "Pending"}
@@ -262,7 +261,7 @@ export default function AdminDashboard() {
                                                 {!u.isAdminApproved && (
                                                     <button
                                                         onClick={() => handleApprove(u._id)}
-                                                        className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition"
+                                                        className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition"
                                                     >
                                                         Approve
                                                     </button>
@@ -270,7 +269,7 @@ export default function AdminDashboard() {
                                                 <button
                                                     onClick={() => handleDelete(u._id)}
                                                     aria-label="Delete user"
-                                                    className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition"
+                                                    className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>

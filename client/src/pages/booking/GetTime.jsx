@@ -5,7 +5,7 @@ import MobileContainer from "../../components/MobileContainer";
 import Header from "../../components/Header";
 import { useAuth } from "../../context/AuthContext";
 import api from "../../services/api";
-import { MONTHS, addDays, formatDate, fromDateKey, toDateKey } from "../../utils/dates";
+import { MONTHS, addDays, fromDateKey, toDateKey } from "../../utils/dates";
 
 // The Sunday of the week that contains this date
 const getWeekStart = (date) => addDays(date, -date.getDay());
@@ -198,7 +198,6 @@ export default function GetTime() {
                                             key={key}
                                             onClick={() => showDay(key)}
                                             disabled={!freeDays.has(key)}
-                                            aria-label={formatDate(key)}
                                             aria-pressed={isSelected}
                                             className={`py-2 rounded-lg text-center transition disabled:bg-transparent disabled:text-gray-300 ${
                                                 isSelected ? "bg-primary text-white" : "bg-gray-100 text-navy"
@@ -207,7 +206,9 @@ export default function GetTime() {
                                             <span className="block text-[10px]">
                                                 {date.toLocaleDateString("en-US", { weekday: "short" })}
                                             </span>
+                                            {" "}
                                             <span className="block text-sm font-bold">{date.getDate()}</span>
+                                            <span className="sr-only"> {MONTHS[date.getMonth()]}</span>
                                         </button>
                                     );
                                 })}

@@ -39,8 +39,8 @@ export default function SignUp() {
                     </p>
                     <h1 className="mt-4 text-3xl font-extrabold text-navy leading-tight">
                         Discover more <br />
-                        than <span className="text-accent">5000+</span> <br />
-                        <span className="text-accent border-b-4 border-accent pb-1 inline-block">
+                        than <span className="text-accentDark">5000+</span> <br />
+                        <span className="text-accentDark border-b-4 border-accent pb-1 inline-block">
               Skills
             </span>
                     </h1>
@@ -61,7 +61,7 @@ export default function SignUp() {
                                 placeholder="university email (.edu)"
                                 value={form.email}
                                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-400"
+                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-500"
                             />
                         </div>
 
@@ -74,7 +74,7 @@ export default function SignUp() {
                                 placeholder="userName"
                                 value={form.username}
                                 onChange={(e) => setForm({ ...form, username: e.target.value })}
-                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-400"
+                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-500"
                             />
                         </div>
 
@@ -88,14 +88,13 @@ export default function SignUp() {
                                 placeholder="Password"
                                 value={form.password}
                                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-400"
+                                className="w-full bg-transparent outline-none text-sm text-navy placeholder:text-gray-500"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={loading}
-                            aria-label="Sign Up"
                             className="w-full mt-6 py-3 rounded-lg bg-primary hover:bg-primaryDark text-white font-semibold text-sm transition disabled:opacity-60"
                         >
                             {loading ? "Creating Account..." : "SignUp"}

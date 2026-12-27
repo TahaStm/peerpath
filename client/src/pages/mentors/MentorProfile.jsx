@@ -39,7 +39,7 @@ export default function MentorProfile() {
                 {loading ? (
                     <div className="h-64 bg-white rounded-2xl animate-pulse" />
                 ) : error || !mentor ? (
-                    <div className="bg-white rounded-2xl p-8 text-center text-sm text-red-500">
+                    <div className="bg-white rounded-2xl p-8 text-center text-sm text-red-600">
                         {error || "Mentor not found."}
                     </div>
                 ) : (
@@ -63,12 +63,12 @@ export default function MentorProfile() {
                             </p>
 
                             <div className="flex items-center gap-2 mt-3">
-                                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-xs font-bold">
+                                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-bold">
                                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                                     {mentor.ratingAvg ? mentor.ratingAvg.toFixed(1) : "New"} ({mentor.ratingCount || 0})
                                 </span>
                                 {mentor.isVerified && (
-                                    <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                    <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-semibold">
                                         <CheckCircle2 className="w-3.5 h-3.5" /> .edu Verified
                                     </span>
                                 )}
@@ -130,7 +130,7 @@ export default function MentorProfile() {
                                                 <div className="flex items-center gap-2">
                                                     <Sparkles className="w-4 h-4 text-primary" />
                                                     <span className="text-sm font-bold text-navy">{skill.name}</span>
-                                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
+                                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
                                                         Level {skill.level}/20
                                                     </span>
                                                 </div>

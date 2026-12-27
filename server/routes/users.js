@@ -1,6 +1,7 @@
 const express = require("express");
 const User = require("../models/User");
 const auth = require("../middlewares/auth");
+const deleteAccount = require("../utils/deleteAccount");
 
 const router = express.Router();
 
@@ -40,7 +41,7 @@ router.put("/me", auth, async (req, res) => {
 // DELETE /api/users/me
 router.delete("/me", auth, async (req, res) => {
     try {
-        await User.findByIdAndDelete(req.user._id);
+        await deleteAccount(req.user._id);
         return res.json({ message: "Account deleted successfully." });
     } catch (error) {
         return res.status(500).json({ message: error.message || "Could not delete account." });

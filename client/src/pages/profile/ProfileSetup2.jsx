@@ -26,7 +26,7 @@ export default function ProfileSetup2() {
                         </button>
                         <div>
                             <p className="text-sm font-bold text-navy">Profile Set Up</p>
-                            <p className="text-xs text-gray-400">Add your details 2 of 2</p>
+                            <p className="text-xs text-gray-500">Add your details 2 of 2</p>
                         </div>
                     </div>
 
@@ -34,7 +34,7 @@ export default function ProfileSetup2() {
                     <section className="mb-6">
                         <h2 className="text-sm font-bold text-navy mb-3">My Skills:</h2>
                         {mySkills.length === 0 ? (
-                            <p className="text-xs text-gray-400 bg-white p-3 rounded-xl border border-dashed">
+                            <p className="text-xs text-gray-500 bg-white p-3 rounded-xl border border-dashed">
                                 No skills added yet. Add courses you passed with an A-grade!
                             </p>
                         ) : (
@@ -44,17 +44,17 @@ export default function ProfileSetup2() {
                                         key={idx}
                                         className="bg-white p-3.5 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3"
                                     >
-                                        <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                        <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
                                             <Sparkles className="w-5 h-5" />
                                         </div>
                                         <div>
                                             <p className="text-sm font-bold text-navy">{skill.name}</p>
                                             <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
                           Level {skill.level}/20
                         </span>
                                                 {skill.info && (
-                                                    <span className="text-[11px] text-gray-400 truncate max-w-[160px]">
+                                                    <span className="text-[11px] text-gray-500 truncate max-w-[160px]">
                             {skill.info}
                           </span>
                                                 )}
@@ -70,7 +70,7 @@ export default function ProfileSetup2() {
                     <section className="mb-6">
                         <h2 className="text-sm font-bold text-navy mb-3">Skills Needed:</h2>
                         {neededSkills.length === 0 ? (
-                            <p className="text-xs text-gray-400 bg-white p-3 rounded-xl border border-dashed">
+                            <p className="text-xs text-gray-500 bg-white p-3 rounded-xl border border-dashed">
                                 No needed skills added yet.
                             </p>
                         ) : (
@@ -86,7 +86,7 @@ export default function ProfileSetup2() {
                                         <div>
                                             <p className="text-sm font-bold text-navy">{skill.name}</p>
                                             {skill.info && (
-                                                <p className="text-[11px] text-gray-400 mt-0.5">{skill.info}</p>
+                                                <p className="text-[11px] text-gray-500 mt-0.5">{skill.info}</p>
                                             )}
                                         </div>
                                     </div>

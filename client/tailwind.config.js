@@ -8,6 +8,7 @@ export default {
         primaryDark: "#4A3CD1",
         navy: "#1E1E3F",
         accent: "#2596FF",
+        accentDark: "#1C7FE0", // accent for text, dark enough for WCAG AA
         receipt: "#25262B",
         fab: "#F5A623",
         bgLight: "#F9F9FC",

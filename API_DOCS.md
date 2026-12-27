@@ -68,23 +68,30 @@ Connect with `io("http://localhost:5000", { auth: { token } })`.
 
 Files are served from `http://localhost:5000` + `attachmentUrl`. The filter only reads the text of a message, not the inside of files.
 
-### For the admin dashboard
+## Auth, profile, mentors and admin (Taha)
 
-- Danger Chats: `Message.find({ isFlagged: true })`, the reason is in `flagReason`.
-- Completed classes: `Booking.countDocuments({ status: "completed" })`.
-- Moved credits: the sum of `amount` in `Transaction`.
+| Method | Route | Body | Returns |
+|---|---|---|---|
+| POST | `/auth/register` | `{ email, username, password }` | 201. The verification link is printed in the server console |
+| GET | `/auth/verify/:token` | | sets `isVerified: true` |
+| POST | `/auth/login` | `{ identifier, password }` | `{ token, user }`, 403 if the email is not verified |
+| GET | `/users/me` | | the logged in user |
+| PUT | `/users/me` | profile fields and skills | the updated user. `role` and `timeCredits` are ignored |
+| DELETE | `/users/me` | | deletes the account and its data |
+| GET | `/mentors?q=&skill=&minRating=&sort=` | | list of mentors (no login needed) |
+| GET | `/mentors/:id` | | one mentor (no login needed) |
+| GET | `/admin/stats` | | numbers for the dashboard |
+| GET | `/admin/users?pending=true` | | students |
+| PATCH | `/admin/users/:id/approve` | | approves a student |
+| DELETE | `/admin/users/:id` | | deletes a student and their data |
+| GET | `/admin/danger-chats` | | blocked messages with their reason |
 
-## Auth and users (Taha)
+Admin routes return 403 for students.
 
-The frontend already calls these: `POST /auth/register`, `GET /auth/verify/:token`, `POST /auth/login` with `{ identifier, password }`, `GET /users/me` and `PUT /users/me`.
-
-- Add the routes in `server/app.js`. The lines are there as comments.
-- Create the login token with `signToken(user._id)` from `utils/token.js`.
-- Protect routes with `middlewares/auth.js`. It puts the logged in user in `req.user`.
-- `res.json(user)` removes `passwordHash` automatically. This does not work with `.lean()`.
-- In `PUT /users/me`, only accept the profile fields. Never pass the whole `req.body` to the update, or users can change their own `role` or `timeCredits`.
+Deleting an account also deletes its free times, messages, uploaded files and open bookings. Finished bookings stay for the other person, without the note.
 
 ## Links to the pages
 
+- `/chat/:peerId`: opens a chat with one person, also when there are no messages yet
 - `/add-time`: mentor adds a free time
 - `/get-time/:mentorId?skill=Data Structures`: learner picks a time. The mentor search on day 2 should link here.

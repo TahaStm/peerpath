@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, User, Briefcase } from "lucide-react";
+import { ArrowLeft, ArrowRight, User, Briefcase, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import MobileContainer from "../../components/MobileContainer";
 import Header from "../../components/Header";
@@ -8,7 +8,7 @@ import api from "../../services/api";
 
 export default function ProfileSetup1() {
     const navigate = useNavigate();
-    const { user, updateUser } = useAuth();
+    const { user, updateUser, logout } = useAuth();
     const [form, setForm] = useState({
         fullName: user?.fullName || "",
         majorRole: user?.majorRole || "",
@@ -16,6 +16,7 @@ export default function ProfileSetup1() {
         avatar: user?.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=PeerPath",
     });
     const [saving, setSaving] = useState(false);
+    const [deleting, setDeleting] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -28,6 +29,22 @@ export default function ProfileSetup1() {
             alert("Could not save profile. Make sure you are logged in.");
         } finally {
             setSaving(false);
+        }
+    };
+
+    const handleDeleteAccount = async () => {
+        if (!window.confirm("Are you sure you want to permanently delete your account? This action cannot be undone.")) {
+            return;
+        }
+        try {
+            setDeleting(true);
+            await api.delete("/users/me");
+            logout?.();
+            navigate("/signup");
+        } catch (err) {
+            alert(err.response?.data?.message || "Failed to delete account.");
+        } finally {
+            setDeleting(false);
         }
     };
 
@@ -46,7 +63,7 @@ export default function ProfileSetup1() {
                         </button>
                         <div>
                             <p className="text-sm font-bold text-navy">Profile Set Up</p>
-                            <p className="text-xs text-gray-400">Add your details 1 of 2</p>
+                            <p className="text-xs text-gray-500">Add your details 1 of 2</p>
                         </div>
                     </div>
                     <button
@@ -84,7 +101,7 @@ export default function ProfileSetup1() {
                     <div>
                         <label className="text-xs font-semibold text-navy">Full Name*</label>
                         <div className="mt-1 flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2.5">
-                            <User className="w-4 h-4 text-gray-400" />
+                            <User className="w-4 h-4 text-gray-500" />
                             <input
                                 type="text"
                                 required
@@ -100,7 +117,7 @@ export default function ProfileSetup1() {
                     <div>
                         <label className="text-xs font-semibold text-navy">Major / Role*</label>
                         <div className="mt-1 flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2.5">
-                            <Briefcase className="w-4 h-4 text-gray-400" />
+                            <Briefcase className="w-4 h-4 text-gray-500" />
                             <input
                                 type="text"
                                 required
@@ -134,6 +151,18 @@ export default function ProfileSetup1() {
                         {saving ? "Saving..." : "Confirm"}
                     </button>
                 </form>
+
+                <div className="mt-6 pt-5 border-t border-gray-200">
+                    <button
+                        type="button"
+                        onClick={handleDeleteAccount}
+                        disabled={deleting}
+                        className="w-full py-2.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-50 text-xs font-semibold flex items-center justify-center gap-2 transition"
+                    >
+                        <Trash2 className="w-4 h-4" />
+                        {deleting ? "Deleting..." : "Delete Account"}
+                    </button>
+                </div>
             </main>
         </MobileContainer>
     );

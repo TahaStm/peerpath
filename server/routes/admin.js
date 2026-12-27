@@ -6,6 +6,7 @@ const Transaction = require("../models/Transaction");
 const Message = require("../models/Message");
 const auth = require("../middlewares/auth");
 const adminOnly = require("../middlewares/admin");
+const deleteAccount = require("../utils/deleteAccount");
 
 const router = express.Router();
 
@@ -110,7 +111,7 @@ router.delete("/users/:id", async (req, res) => {
             return res.status(400).json({ message: "Invalid user ID." });
         }
 
-        const deleted = await User.findByIdAndDelete(id);
+        const deleted = await deleteAccount(id);
         if (!deleted) {
             return res.status(404).json({ message: "User not found." });
         }
