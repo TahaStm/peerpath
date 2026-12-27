@@ -17,7 +17,7 @@ import Chat from "./pages/chat/Chat";
 import FindMentor from "./pages/mentors/FindMentor";
 import MentorProfile from "./pages/mentors/MentorProfile";
 import AdminDashboard from "./pages/admin/AdminDashboard";
-
+import AiAssistant from "./components/AiAssistant";
 export default function App() {
     return (
         <AuthProvider>
@@ -124,6 +124,7 @@ export default function App() {
 
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
+                <AiAssistant />
             </BrowserRouter>
         </AuthProvider>
     );
