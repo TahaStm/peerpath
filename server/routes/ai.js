@@ -77,6 +77,7 @@ router.post("/chat", auth, async (req, res) => {
         model: process.env.OLLAMA_MODEL || "qwen3.5:4b",
         stream: false,
         think: false,
+        keep_alive: "1h",
         format,
         options: { temperature: 0.3, num_ctx: 8192 },
         messages: [
